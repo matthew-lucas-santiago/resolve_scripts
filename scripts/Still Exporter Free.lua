@@ -202,7 +202,7 @@ local function main()
     {"Mode", "Dropdown", Options = {"Current Playhead", "Timeline Markers"}, Default = 0},
     {"Destination", "PathBrowse", Name = "Existing export folder"},
     {"Info", "Text", ReadOnly = true, Lines = 4, Wrap = true,
-      Default = string.format("%d timeline markers detected.\nChoose the Stills folder created on your Desktop by the installer, or another existing folder.\nPNG only. Progress appears in Workspace > Console.", #markers)},
+      Default = string.format("%d timeline markers detected.\nChoose an existing folder for your exports.\nPNG only. Progress appears in Workspace > Console.", #markers)},
   })
   if not selection then return end
   local folder = tostring(selection.Destination or ""):gsub("[/\\]+$", "")
