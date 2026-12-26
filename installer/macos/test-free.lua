@@ -1,5 +1,5 @@
 -- Run with Resolve's bundled fuscript; mocks do not connect to Resolve.
-local source = assert(arg and arg[1], "Pass the path to Still Exporter Free.lua")
+local source = assert(arg and arg[1], "Pass the path to Still Exporter.lua")
 local function check(condition, message)
   if not condition then error(message or "Assertion failed", 0) end
 end

@@ -1,4 +1,4 @@
--- Still Exporter Free: internal Lua only; no UIManager or external bridge.
+-- Still Exporter: internal Lua only; no UIManager or external bridge.
 -- Select a clip on the Fusion page before launching so AskUser has a composition.
 -- Choose an existing folder. Progress and detailed errors go to Workspace > Console.
 
@@ -93,7 +93,7 @@ local function read_playhead(app, timeline, codec)
   if type(original_page) ~= "string" or original_page == "" then
     fail("Cannot determine the current page to safely read the timeline playhead.")
   end
-  print("Still Exporter Free: no timeline timecode on this page; reading it from Edit.")
+  print("Still Exporter: no timeline timecode on this page; reading it from Edit.")
   local ok, result = pcall(function()
     if not app:OpenPage("edit") then fail("Cannot open Edit to read the playhead.") end
     for _ = 1, 20 do
@@ -163,7 +163,7 @@ local startup_stage = "starting"
 local dialog_composition
 
 local function main()
-  print("Still Exporter Free: starting Lua exporter.")
+  print("Still Exporter: starting Lua exporter.")
   startup_stage = "connecting to Resolve"
   local app = resolve
   -- The bundled Lua examples use Resolve(); not every launch provides resolve.
@@ -197,8 +197,8 @@ local function main()
   local original = read_playhead(app, timeline, codec)
 
   startup_stage = "opening the capture dialog"
-  print("Still Exporter Free: opening capture dialog.")
-  local selection = composition:AskUser("Still Exporter Free", {
+  print("Still Exporter: opening capture dialog.")
+  local selection = composition:AskUser("Still Exporter", {
     {"Mode", "Dropdown", Options = {"Current Playhead", "Timeline Markers"}, Default = 0},
     {"Destination", "PathBrowse", Name = "Existing export folder"},
     {"Info", "Text", ReadOnly = true, Lines = 4, Wrap = true,
@@ -276,7 +276,7 @@ local function main()
       else
         errors[#errors + 1] = task.tc .. ": " .. tostring(message)
       end
-      print(string.format("Still Exporter Free: %d/%d processed; %d exported; %d failed.", task.index, #tasks, success, #errors))
+      print(string.format("Still Exporter: %d/%d processed; %d exported; %d failed.", task.index, #tasks, success, #errors))
     end
   end)
   local restored, restore_error = pcall(position, timeline, original, codec)
@@ -294,10 +294,10 @@ end
 local ok, message = pcall(main)
 if not ok then
   local detail = "Stopped while " .. startup_stage .. ":\n" .. tostring(message)
-  print("Still Exporter Free: " .. detail)
+  print("Still Exporter: " .. detail)
   if dialog_composition then
     local shown, dialog_error = pcall(function()
-      dialog_composition:AskUser("Still Exporter Free — Error", {
+      dialog_composition:AskUser("Still Exporter — Error", {
         {"Error", "Text", ReadOnly = true, Lines = 7, Wrap = true, Default = detail},
       })
     end)
