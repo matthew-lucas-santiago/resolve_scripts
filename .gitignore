@@ -1,0 +1,16 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated installer packages
+/dist/
+
+# Local editor settings
+.idea/
+.vscode/
